@@ -74,6 +74,8 @@
       svt.style.transform = 'translate3d(' + (-sx).toFixed(1) + 'px,0,0)';
       for (var i = 0; i < cards.length; i++) { var c = cards[i], cx = c.x - sx + c.w / 2; if (cx < -c.w || cx > vw + c.w) continue;
         var p = (cx - vw / 2) / (vw / 2); if (p > 1.4) p = 1.4; if (p < -1.4) p = -1.4;
+        /* cor pela posição: colorido no centro, preto e branco nas bordas */
+        var ap = Math.abs(p), gr = Math.max(0, Math.min(1, (ap - 0.15) / 0.6)); gr = Math.round(gr * 40) / 40; if (c.gr !== gr) { c.gr = gr; c.li.style.setProperty('--bw', gr.toFixed(2)); }
         if (reduce) { continue; }
         c.li.style.transform = 'translate3d(0,' + (p * p * 26).toFixed(1) + 'px,0) rotate(' + (p * 1.7).toFixed(2) + 'deg) skewX(' + skw.toFixed(2) + 'deg)';
         if (c.im) c.im.style.transform = 'translate3d(' + (-p * 1.4).toFixed(2) + '%,0,0) scale(1.03)';

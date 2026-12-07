@@ -182,8 +182,8 @@
   .svcm.in .svi { clip-path: inset(0 0 0 0 round var(--R)); }
   .svi:hover { box-shadow: 0 1px 0 rgba(20, 19, 17, .05), 0 26px 44px -22px rgba(20, 19, 17, .5); }
   .svp { display: block; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: var(--linho); border-radius: calc(var(--R) - 10px); clip-path: inset(0 round calc(var(--R) - 10px)); isolation: isolate; }
-  .svp img { display: block; width: 100%; max-width: none; height: 100%; margin-left: 0; object-fit: cover; filter: grayscale(0); transition: filter .7s ease; -webkit-user-drag: none; pointer-events: none; will-change: transform; }
-  .svi:hover .svp img { filter: grayscale(1); }
+  .svp img { display: block; width: 100%; max-width: none; height: 100%; margin-left: 0; object-fit: cover; filter: grayscale(var(--bw, 1)); transition: filter .35s ease; -webkit-user-drag: none; pointer-events: none; will-change: transform; }
+  .svi:hover .svp img { filter: grayscale(0); } /* passou o mouse: colorido */
   .svi .t, .svi .d { opacity: 0; transform: translateY(14px); transition: opacity .8s ease, transform .9s var(--out); transition-delay: calc(var(--i, 0) * 110ms + .35s); }
   .svcm.in .svi .t, .svcm.in .svi .d { opacity: 1; transform: none; }
   .svi .t { margin: clamp(14px, 1.6vw, 22px) 12px 0; min-height: 2.1em; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.25rem, 1.7vw, 1.8rem); line-height: 1.05; letter-spacing: -.035em; padding-bottom: .12em; }
