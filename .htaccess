@@ -1,0 +1,62 @@
+# =====================================================================
+#  Design Diferente - configuração do servidor (Hostinger / LiteSpeed)
+#  Segurança, HTTPS obrigatório e cache. Não apague este arquivo.
+# =====================================================================
+
+ServerSignature Off
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+ErrorDocument 403 /404.html
+ErrorDocument 404 /404.html
+
+# ----- HTTPS obrigatório -----
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Bloqueia arquivos e pastas ocultos (.git, .env, .htaccess...), menos .well-known
+  RewriteRule (^|/)\.(?!well-known/) - [F,L]
+</IfModule>
+
+# ----- Nunca entregar arquivos de trabalho, backup ou configuração -----
+<FilesMatch "(?i)\.(md|txt~|log|sql|sqlite|db|sh|bak|old|orig|tmp|swp|ini|env|conf|cfg|yml|yaml|zip|rar|7z|tar|gz|psd|ai|indd|nef|cr2|xlsx|csv|php~)$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "(?i)^(robots\.txt|security\.txt)$">
+  Require all granted
+</FilesMatch>
+
+# ----- Cabeçalhos de segurança -----
+<IfModule mod_headers.c>
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), bluetooth=(), serial=(), browsing-topics=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Cross-Origin-Resource-Policy "same-site"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://use.typekit.net https://p.typekit.net; font-src 'self' https://use.typekit.net; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+</IfModule>
+
+# ----- Cache: páginas e scripts sempre conferidos, mídia guardada 30 dias -----
+<IfModule mod_headers.c>
+  <FilesMatch "(?i)\.(html|js|css)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "(?i)\.(jpg|jpeg|png|webp|avif|svg|mp4|webm|woff2?)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
+
+# ----- Compressão -----
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript text/javascript image/svg+xml application/json
+</IfModule>
+
+AddType video/mp4 .mp4
+AddType application/javascript .js
+AddDefaultCharset utf-8

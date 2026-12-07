@@ -1,0 +1,4 @@
+Contact: mailto:contato@designdiferente.com.br
+Expires: 2027-12-31T23:59:00.000Z
+Preferred-Languages: pt, en
+Canonical: https://designdiferente.com.br/.well-known/security.txt
